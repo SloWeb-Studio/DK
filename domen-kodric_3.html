@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domen Kodrič – Pisatelj / Author</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5edd8;
+  --cream2: #ede0c0;
+  --parchment: #faf3e0;
+  --ink: #2b1f0e;
+  --ink2: #3d2d14;
+  --rust: #c0421a;
+  --rust-light: #e05a28;
+  --rust-dark: #8f2f10;
+  --gold: #c4871a;
+  --gold-light: #e8a82a;
+  --forest: #2d5c30;
+  --navy: #1e2e4a;
+  --border: rgba(43,31,14,0.18);
+  --border-strong: rgba(43,31,14,0.35);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--parchment);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:18px;line-height:1.75;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0.9rem 3rem;background:var(--ink);border-bottom:3px solid var(--gold);}
+.nav-logo{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:0.12em;color:var(--gold-light);text-decoration:none;font-weight:600;}
+.nav-links{display:flex;gap:1.8rem;align-items:center;}
+.nav-links a{font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--cream2);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold-light);}
+.social-nav{display:flex;gap:0.6rem;align-items:center;}
+.social-link{color:var(--cream2);transition:color 0.2s;display:flex;align-items:center;}
+.social-link:hover{color:var(--gold-light);}
+.lang-toggle{display:flex;overflow:hidden;border:1.5px solid var(--gold);font-family:'Cinzel',serif;font-size:0.68rem;letter-spacing:0.1em;}
+.lang-toggle button{background:transparent;color:var(--cream2);border:none;padding:0.3rem 0.8rem;cursor:pointer;transition:all 0.2s;font-family:inherit;font-size:inherit;}
+.lang-toggle button.active{background:var(--gold);color:var(--ink);font-weight:700;}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;position:relative;overflow:hidden;padding-top:65px;}
+.hero-map-bg{position:absolute;inset:0;z-index:0;overflow:hidden;}
+.hero-map-bg svg{width:100%;height:100%;opacity:0.12;}
+.hero-banner{background:var(--rust);padding:0.5rem 3rem;display:flex;justify-content:center;position:relative;z-index:2;border-bottom:2px solid var(--rust-dark);border-top:2px solid var(--rust-light);}
+.hero-banner-text{font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;color:rgba(255,255,255,0.9);}
+.hero-main{flex:1;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;padding:4rem 3rem;}
+.hero-content{text-align:center;max-width:900px;}
+.hero-shield{width:90px;height:90px;margin:0 auto 2rem;opacity:0;animation:popIn 0.6s 0.1s cubic-bezier(.34,1.56,.64,1) forwards;}
+.hero-name{font-family:'Cinzel Decorative',serif;font-weight:700;font-size:clamp(2.5rem,7vw,5.5rem);color:var(--cream);line-height:1.05;letter-spacing:0.03em;margin-bottom:0.5rem;text-shadow:3px 3px 0 rgba(0,0,0,0.4);opacity:0;animation:slideDown 0.7s 0.25s ease forwards;}
+.hero-zigzag{display:flex;align-items:center;justify-content:center;gap:0.5rem;margin:1.2rem auto;opacity:0;animation:fadeIn 0.6s 0.5s forwards;}
+.hero-zigzag span{display:block;width:40px;height:3px;background:var(--rust);}
+.hero-zigzag .diamond{width:12px;height:12px;background:var(--gold);transform:rotate(45deg);flex-shrink:0;}
+.hero-tagline{font-size:clamp(1rem,2.5vw,1.3rem);font-style:italic;color:var(--cream2);max-width:560px;margin:0 auto 2.5rem;opacity:0;animation:fadeIn 0.7s 0.65s forwards;}
+.hero-cta{display:inline-flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeIn 0.7s 0.85s forwards;}
+.btn-rust{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;padding:0.9rem 2.2rem;background:var(--rust);color:#fff;border:2px solid var(--rust-dark);transition:all 0.2s;display:inline-block;box-shadow:4px 4px 0 var(--rust-dark);}
+.btn-rust:hover{background:var(--rust-light);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--rust-dark);}
+.btn-outline-light{font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;text-decoration:none;padding:0.9rem 2.2rem;background:transparent;color:var(--cream);border:2px solid rgba(255,255,255,0.4);transition:all 0.2s;display:inline-block;}
+.btn-outline-light:hover{border-color:var(--gold-light);color:var(--gold-light);}
+.hero-scroll-hint{text-align:center;padding-bottom:2.5rem;position:relative;z-index:2;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.3em;color:rgba(255,255,255,0.35);opacity:0;animation:fadeIn 1s 1.4s forwards;}
+.arrow-down{display:inline-block;animation:bounce 2s 2s infinite;}
+
+/* SECTIONS */
+section:not(#hero){position:relative;z-index:1;}
+.sec-pad{padding:6rem 3rem;}
+.inner{max-width:1100px;margin:0 auto;}
+.sec-label{display:inline-flex;align-items:center;gap:0.7rem;font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--rust);margin-bottom:0.7rem;}
+.sec-label::before,.sec-label::after{content:'◆';font-size:0.45rem;}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--ink);line-height:1.1;margin-bottom:1rem;}
+.chapter-rule{display:flex;align-items:center;gap:1rem;margin-bottom:3.5rem;}
+.chapter-rule .line{flex:1;height:2px;background:var(--ink);}
+.chapter-rule .line.thin{height:1px;background:var(--border-strong);margin-top:4px;margin-left:-0.5rem;}
+.chapter-rule .sword{font-size:1.1rem;color:var(--rust);}
+
+/* ABOUT */
+#about{background:var(--cream);}
+#about::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--rust) 0 20px,var(--gold) 20px 40px,var(--forest) 40px 60px);}
+.about-grid{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;}
+.photo-frame{background:var(--cream2);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;text-align:center;color:var(--ink2);padding:1.5rem;position:relative;}
+.photo-frame::before{content:'';position:absolute;inset:6px;border:1px solid var(--border-strong);pointer-events:none;}
+.photo-placeholder-icon{font-size:3rem;opacity:0.2;display:block;margin-bottom:0.8rem;}
+.photo-placeholder-text{font-size:0.75rem;letter-spacing:0.12em;opacity:0.5;}
+.about-body p{color:var(--ink2);margin-bottom:1.2rem;}
+.about-body p:first-of-type{font-size:1.15rem;font-weight:600;color:var(--ink);font-style:italic;}
+.badge-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:2rem;}
+.badge{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.4rem 0.9rem;background:var(--ink);color:var(--gold-light);border:1px solid var(--ink);}
+.badge.green{background:var(--forest);color:#d8f0d0;}
+.badge.rust{background:var(--rust);color:#ffe8de;}
+
+/* BOOKS */
+#books{background:var(--parchment);}
+.book-feature{display:grid;grid-template-columns:260px 1fr;gap:0;align-items:stretch;background:var(--cream);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--rust);margin-bottom:2.5rem;overflow:hidden;}
+.book-cover-box{background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem 1.5rem;gap:1rem;text-align:center;position:relative;overflow:hidden;}
+.book-cover-box::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(196,135,26,0.25),transparent 70%);}
+.cover-rune{font-size:5rem;opacity:0.12;position:absolute;top:10px;right:10px;color:#fff;font-family:serif;}
+.cover-main-title{font-family:'Cinzel Decorative',serif;font-size:1.7rem;color:var(--gold-light);line-height:1.2;position:relative;z-index:1;}
+.cover-sub{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;color:rgba(255,255,255,0.5);position:relative;z-index:1;}
+.book-details{padding:2.5rem;}
+.book-genre-tag{display:inline-block;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;background:var(--rust);color:#fff;padding:0.3rem 0.9rem;margin-bottom:1rem;}
+.book-title{font-family:'Cinzel',serif;font-size:2.2rem;font-weight:700;color:var(--ink);line-height:1.05;margin-bottom:0.8rem;}
+.book-meta-row{display:flex;gap:0;margin-bottom:1.5rem;border:1px solid var(--border-strong);overflow:hidden;font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.1em;}
+.meta-cell{flex:1;padding:0.5rem 0.8rem;text-align:center;border-right:1px solid var(--border-strong);background:var(--cream2);}
+.meta-cell:last-child{border:none;}
+.meta-cell span{display:block;color:var(--rust);font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.2rem;}
+.book-desc{color:var(--ink2);font-size:1rem;margin-bottom:0.9rem;}
+.book-quote{border-left:4px solid var(--gold);padding:0.8rem 1.2rem;margin:1.5rem 0;background:var(--parchment);font-style:italic;color:var(--ink2);font-size:0.95rem;}
+.book-actions{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:1.8rem;}
+.btn-ink{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;padding:0.75rem 1.8rem;background:var(--ink);color:var(--gold-light);border:2px solid var(--ink);transition:all 0.2s;display:inline-block;box-shadow:3px 3px 0 var(--rust);}
+.btn-ink:hover{background:var(--ink2);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--rust);}
+.btn-outline-ink{font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;padding:0.75rem 1.8rem;background:transparent;color:var(--ink);border:2px solid var(--ink);transition:all 0.2s;display:inline-block;}
+.btn-outline-ink:hover{background:var(--ink);color:var(--gold-light);}
+.coming-soon-box{border:3px dashed var(--border-strong);padding:3rem 2rem;text-align:center;background:var(--cream);display:flex;flex-direction:column;align-items:center;gap:0.7rem;}
+.cs-icon{font-size:1.8rem;color:var(--gold);opacity:0.5;}
+.cs-title{font-family:'Cinzel',serif;font-size:1.1rem;color:var(--ink);font-weight:600;}
+.cs-sub{font-style:italic;color:var(--ink2);opacity:0.7;font-size:0.95rem;}
+
+/* EVENTS */
+#events{background:var(--rust);}
+#events .sec-title{color:#fff;}
+#events .sec-label{color:rgba(255,255,255,0.7);}
+#events .sec-label::before,#events .sec-label::after{color:rgba(255,255,255,0.5);}
+#events .chapter-rule .line{background:rgba(255,255,255,0.4);}
+#events .chapter-rule .line.thin{background:rgba(255,255,255,0.2);}
+#events .chapter-rule .sword{color:#fff;}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+.event-card{background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.25);padding:1.8rem;transition:all 0.25s;box-shadow:4px 4px 0 rgba(0,0,0,0.15);}
+.event-card:hover{background:rgba(255,255,255,0.18);transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(0,0,0,0.2);}
+.event-date-badge{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;background:var(--gold);color:var(--ink);padding:0.25rem 0.7rem;display:inline-block;margin-bottom:0.9rem;}
+.event-name{font-family:'Cinzel',serif;font-size:1.1rem;color:#fff;margin-bottom:0.4rem;}
+.event-loc{font-style:italic;color:rgba(255,255,255,0.75);font-size:0.9rem;}
+.events-note{margin-top:2rem;padding:1.5rem 2rem;background:rgba(0,0,0,0.15);border-left:4px solid var(--gold);color:rgba(255,255,255,0.85);font-style:italic;}
+
+/* CONTACT */
+#contact{background:var(--cream);}
+#contact::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,var(--forest) 0 20px,var(--gold) 20px 40px,var(--rust) 40px 60px);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start;}
+.contact-info-body p{color:var(--ink2);margin-bottom:1.2rem;}
+.publisher-card{background:var(--ink);color:var(--cream);padding:1.5rem;border:2px solid var(--ink);margin-top:2rem;box-shadow:5px 5px 0 var(--rust);transition:all 0.2s;}
+.publisher-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--rust);background:#3d2d14;}
+.pub-label{font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.25em;color:var(--gold-light);margin-bottom:0.5rem;}
+.pub-name{font-family:'Cinzel Decorative',serif;font-size:1.4rem;color:#fff;margin-bottom:0.6rem;letter-spacing:0.03em;}
+.pub-link{color:var(--gold-light);text-decoration:none;font-size:0.85rem;font-family:'Cinzel',serif;letter-spacing:0.1em;}
+.form-box{display:flex;flex-direction:column;gap:1.2rem;}
+.field{display:flex;flex-direction:column;gap:0.4rem;}
+.field-label{font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink);font-weight:600;}
+.field input,.field textarea{background:var(--parchment);border:2px solid var(--ink);color:var(--ink);padding:0.8rem 1rem;font-family:'Lora',serif;font-size:1rem;outline:none;transition:all 0.2s;width:100%;resize:vertical;}
+.field input:focus,.field textarea:focus{border-color:var(--rust);box-shadow:3px 3px 0 var(--rust);}
+.field input::placeholder,.field textarea::placeholder{color:rgba(43,31,14,0.35);}
+.field textarea{min-height:130px;}
+.form-sent{display:none;padding:1rem 1.5rem;border:2px solid var(--forest);background:#e8f5e9;color:var(--forest);font-family:'Cinzel',serif;font-size:0.78rem;letter-spacing:0.1em;text-align:center;}
+
+/* FOOTER */
+footer{background:var(--ink);border-top:4px solid var(--gold);padding:2.5rem 3rem;text-align:center;font-family:'Cinzel',serif;font-size:0.62rem;letter-spacing:0.18em;color:rgba(255,255,255,0.45);}
+footer a{color:var(--gold);text-decoration:none;}
+footer a:hover{color:var(--gold-light);}
+.footer-logo{font-family:'Cinzel Decorative',serif;font-size:1.5rem;color:var(--gold-light);margin-bottom:0.8rem;}
+
+/* ANIMATIONS */
+@keyframes popIn{from{opacity:0;transform:scale(0.5);}to{opacity:1;transform:scale(1);}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:820px){
+  nav{padding:0.9rem 1.5rem;}
+  .sec-pad{padding:4rem 1.5rem;}
+  .about-grid{grid-template-columns:1fr;}
+  .book-feature{grid-template-columns:1fr;}
+  .book-cover-box{min-height:200px;}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media(max-width:560px){
+  .nav-links a:not(:last-child):not(:nth-last-child(2)){display:none;}
+}
+
+/* LANG */
+.lang-sl [data-en]{display:none!important;}
+.lang-en [data-sl]{display:none!important;}
+</style>
+</head>
+<body class="lang-sl">
+
+<nav>
+  <a href="#hero" class="nav-logo">⚔ Domen Kodrič</a>
+  <div class="nav-links">
+    <a href="#about" data-sl>O avtorju</a>
+    <a href="#about" data-en>About</a>
+    <a href="#books" data-sl>Knjige</a>
+    <a href="#books" data-en>Books</a>
+    <a href="#events" data-sl>Dogodki</a>
+    <a href="#events" data-en>Events</a>
+    <a href="#contact" data-sl>Kontakt</a>
+    <a href="#contact" data-en>Contact</a>
+    <div class="social-nav">
+      <a href="https://www.instagram.com/domen.kodric" target="_blank" class="social-link" title="Instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/search/top?q=Domen%20Kodrič" target="_blank" class="social-link" title="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+    </div>
+    <div class="lang-toggle">
+      <button class="active" onclick="setLang('sl')">SL</button>
+      <button onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-map-bg">
+    <svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <g transform="translate(200,400)" stroke="#c4871a" fill="none">
+        <circle cx="0" cy="0" r="120" stroke-width="0.7" stroke-dasharray="5 7"/>
+        <circle cx="0" cy="0" r="80" stroke-width="0.5"/>
+        <line x1="0" y1="-130" x2="0" y2="130" stroke-width="1"/>
+        <line x1="-130" y1="0" x2="130" y2="0" stroke-width="1"/>
+        <line x1="-90" y1="-90" x2="90" y2="90" stroke-width="0.5"/>
+        <line x1="90" y1="-90" x2="-90" y2="90" stroke-width="0.5"/>
+        <polygon points="0,-100 8,-20 0,-30 -8,-20" fill="#c4871a"/>
+        <polygon points="0,100 8,20 0,30 -8,20" fill="#c4871a" opacity="0.4"/>
+        <text x="0" y="-110" text-anchor="middle" font-family="Cinzel,serif" font-size="18" fill="#c4871a">N</text>
+      </g>
+      <g fill="#c4871a" opacity="0.9" transform="translate(900,200)">
+        <polygon points="150,220 250,50 350,220"/>
+        <polygon points="220,220 330,10 440,220"/>
+        <polygon points="290,220 420,0 550,220"/>
+      </g>
+      <g stroke="#c4871a" stroke-width="0.6" fill="none" transform="translate(550,580)">
+        <path d="M0,0 Q40,-15 80,0 Q120,15 160,0 Q200,-15 240,0"/>
+        <path d="M0,22 Q40,7 80,22 Q120,37 160,22 Q200,7 240,22"/>
+        <path d="M0,44 Q40,29 80,44 Q120,59 160,44"/>
+      </g>
+      <g stroke="#c4871a" stroke-width="1.2" fill="none" transform="translate(1050,330)">
+        <path d="M0,70 Q80,90 160,70 Q140,25 80,12 Q20,25 0,70 Z"/>
+        <line x1="80" y1="12" x2="80" y2="-55"/>
+        <path d="M80,-55 L125,12 L35,12 Z" opacity="0.5"/>
+      </g>
+      <path d="M200,400 Q600,200 900,340 Q1100,440 1200,280" stroke="#c4871a" stroke-width="1.5" fill="none" stroke-dasharray="8 10" opacity="0.7"/>
+      <g fill="#c4871a" opacity="0.8">
+        <circle cx="200" cy="400" r="5"/><circle cx="900" cy="290" r="5"/><circle cx="1200" cy="280" r="5"/>
+      </g>
+      <rect x="30" y="20" width="1340" height="760" stroke="#c4871a" stroke-width="1.5" fill="none" opacity="0.3"/>
+      <rect x="42" y="32" width="1316" height="736" stroke="#c4871a" stroke-width="0.5" fill="none" opacity="0.2"/>
+    </svg>
+  </div>
+
+  <div class="hero-banner">
+    <p class="hero-banner-text" data-sl>✦ Pisatelj · Zgodovinar · Pripovedovalec zgodb ✦</p>
+    <p class="hero-banner-text" data-en>✦ Author · Historian · Storyteller ✦</p>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-content">
+      <svg class="hero-shield" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45 5 L80 20 L80 50 Q80 72 45 85 Q10 72 10 50 L10 20 Z" fill="rgba(196,135,26,0.2)" stroke="#c4871a" stroke-width="2"/>
+        <path d="M45 15 L72 27 L72 50 Q72 67 45 78 Q18 67 18 50 L18 27 Z" fill="none" stroke="#c4871a" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="45" y1="20" x2="45" y2="75" stroke="#c4871a" stroke-width="1.5"/>
+        <line x1="20" y1="45" x2="70" y2="45" stroke="#c4871a" stroke-width="1.5"/>
+      </svg>
+      <h1 class="hero-name">Domen Kodrič</h1>
+      <div class="hero-zigzag">
+        <span></span><span></span>
+        <div class="diamond"></div>
+        <span></span><span></span>
+      </div>
+      <p class="hero-tagline" data-sl>Zgodovinsko-fantazijski roman, ki te popelje od Skandinavije do Triglava — skozi vikinške oči.</p>
+      <p class="hero-tagline" data-en>Historical fantasy that takes you from Scandinavia to Triglav — through Viking eyes.</p>
+      <div class="hero-cta">
+        <a href="#books" class="btn-rust" data-sl>⚔ Odkrijte Južni Viking</a>
+        <a href="#books" class="btn-rust" data-en>⚔ Discover Južni Viking</a>
+        <a href="#about" class="btn-outline-light" data-sl>Spoznajte avtorja</a>
+        <a href="#about" class="btn-outline-light" data-en>Meet the Author</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">▼ <span class="arrow-down">▼</span></div>
+</section>
+
+<section id="about" class="sec-pad">
+  <div class="inner">
+    <div class="chapter-rule reveal">
+      <div class="line"></div><span class="sword">⚔</span><div class="line thin"></div>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="photo-frame" style="padding:0;overflow:hidden;"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" alt="Domen Kodrič"></div>
+      </div>
+      <div class="about-body reveal">
+        <p class="sec-label" data-sl>O AVTORJU</p>
+        <p class="sec-label" data-en>ABOUT THE AUTHOR</p>
+        <h2 class="sec-title">Domen Kodrič</h2>
+        <div data-sl>
+          <p>Pisatelj in zgodovinar iz Maribora, ki piše na stičišču dveh svetov — tam, kjer se dejstva srečajo s fantazijo in skupaj ustvarijo zgodbo, ki jo je nemogoče odložiti.</p>
+          <p>Kot zgodovinar je zvest virom, kot pripovedovalec pa si upa vprašati: "Kaj pa, če…?" Ravno ta drzna vprašanja so rodila Južnega Vikinga — roman, ki je nastajal pet polnih let.</p>
+          <p>Domen je član društva Maistri Marpurgi in ljubitelj vsega, kar je veliko, epsko in prežeto z duhom preteklosti. Svoje knjige podpisuje s pravim peresom — ker se nekatere stvari pač ne smejo delati na hitro.</p>
+        </div>
+        <div data-en>
+          <p>A writer and historian from Maribor who works at the crossroads of two worlds — where facts meet fantasy and together create a story you simply can't put down.</p>
+          <p>As a historian he stays faithful to the sources; as a storyteller he dares to ask: "But what if…?" It's precisely these bold questions that gave birth to Južni Viking — a novel five years in the making.</p>
+          <p>Domen is a member of the Maistri Marpurgi society and a lover of all things epic, grand, and steeped in the spirit of the past. He signs his books with a real quill pen — because some things simply shouldn't be rushed.</p>
+        </div>
+        <div class="badge-row">
+          <span class="badge" data-sl>Zgodovinar</span>
+          <span class="badge" data-en>Historian</span>
+          <span class="badge rust" data-sl>Pisatelj</span>
+          <span class="badge rust" data-en>Author</span>
+          <span class="badge green">Maistri Marpurgi</span>
+          <span class="badge">Maribor, SLO</span>
+          <span class="badge">Založba Pivec</span>
+        </div>
+        <div style="margin-top:2rem;">
+          <button onclick="openBio()" class="btn-outline-ink" data-sl>+ Preberi več o Domnu</button>
+          <button onclick="openBio()" class="btn-outline-ink" data-en>+ Read more about Domen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIO MODAL -->
+<div id="bioModal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(43,31,14,0.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:2rem;">
+  <div style="background:var(--cream);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--rust);max-width:700px;width:100%;max-height:85vh;overflow-y:auto;position:relative;">
+    <div style="background:var(--ink);padding:1.2rem 1.8rem;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);">
+      <span style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-light);" data-sl>O AVTORJU</span>
+      <span style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold-light);" data-en>ABOUT THE AUTHOR</span>
+      <button onclick="closeBio()" style="background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;line-height:1;padding:0 0.3rem;">&times;</button>
+    </div>
+    <div style="padding:2.5rem;">
+      <h3 style="font-family:'Cinzel Decorative',serif;font-size:1.6rem;color:var(--ink);margin-bottom:1.5rem;">Domen Kodrič</h3>
+      <div style="font-family:'Lora',serif;color:var(--ink2);line-height:1.8;" data-sl>
+        <p style="margin-bottom:1rem;">Domen Kodrič se je rodil in odrašča v Mariboru, mestu ob Dravi, ki ga z vso dušo ljubi. Njegova pot do pisateljevanja je bila dolga in premišljena — najprej je diplomiral iz zgodovine, kar mu je dalo trdno osnovo za pisanje zgodb, ki ne goljufajo z dejstvi.</p>
+        <p style="margin-bottom:1rem;">Kot član društva Maistri Marpurgi se aktivno ukvarja z ohranjanjem zgodovinske in kulturne dediščine Maribora in širše Štajerske. Prav ta ljubezen do preteklosti ga je pripeljala do ideje, ki je postala Južni Viking — zgodba, ki se je začela z enim samim vprašanjem: "Kaj pa, če…?"</p>
+        <p style="margin-bottom:1rem;">Zanimivo je, da je prvi stavek romana — "Reka je gorela!" — zapisal pred skoraj točno petimi leti, nato pa pisanje za dva do tri mesece prekinil in se posvetil učenju o pisanju: gledal je ure in ure YouTube posnetkov, poslušal predavanja svetovno znanih avtorjev in bral priročnike. Šele takrat se je zares lotil dela.</p>
+        <p style="margin-bottom:1rem;">Domen je prepričan, da mora zgodovinsko-fantazijska literatura bralcu razširiti obzorja — ne zgolj zabavati. Njegova dela so zato vedno skrbno raziskana, hkrati pa dovolj drzna, da si upajo korakati tam, kjer zgodovinski viri umolknejo.</p>
+        <p>Južni Viking je njegov literarni prvenec. Osnovna zgodba je zaključena celota, a v stranskih zgodbah se skriva možnost nadaljevanja — tako da to ni zadnjič, ko boste slišali za Bjorna Železnobokega.</p>
+      </div>
+      <div style="font-family:'Lora',serif;color:var(--ink2);line-height:1.8;" data-en>
+        <p style="margin-bottom:1rem;">Domen Kodrič was born and raised in Maribor, a city on the Drava river that he loves with all his heart. His path to becoming a writer was long and deliberate — he first earned a degree in history, giving him a solid foundation for writing stories that don't cheat with facts.</p>
+        <p style="margin-bottom:1rem;">As a member of the Maistri Marpurgi society, he is actively involved in preserving the historical and cultural heritage of Maribor and the wider Styria region. This love of the past led him to the idea that became Južni Viking — a story that began with a single question: "But what if…?"</p>
+        <p style="margin-bottom:1rem;">Interestingly, he wrote the novel's very first sentence — "The river was on fire!" — nearly five years ago, then paused writing for two to three months to study the craft: watching hours of YouTube videos, listening to lectures by world-famous authors, and reading writing guides. Only then did he truly begin.</p>
+        <p style="margin-bottom:1rem;">Domen believes historical fantasy literature should broaden the reader's horizons — not merely entertain. His works are therefore always carefully researched, yet bold enough to venture where historical sources fall silent.</p>
+        <p>Južni Viking is his literary debut. The main story is a satisfying, complete arc — but the side stories hold the seeds of a continuation. So this won't be the last time you hear from Bjorn Ironside.</p>
+      </div>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <button onclick="closeBio()" class="btn-rust" data-sl>Zapri</button>
+        <button onclick="closeBio()" class="btn-rust" data-en>Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="books" class="sec-pad">
+  <div class="inner">
+    <div class="chapter-rule reveal">
+      <div class="line"></div><span class="sword">⚔</span><div class="line thin"></div>
+    </div>
+    <p class="sec-label" data-sl>BIBLIOGRAFIJA</p>
+    <p class="sec-label" data-en>BIBLIOGRAPHY</p>
+    <h2 class="sec-title" data-sl>Knjige</h2>
+    <h2 class="sec-title" data-en>Books</h2>
+    <div class="book-feature reveal">
+      <div class="book-cover-box" style="padding:0;overflow:hidden;"><img src="data:image/jpeg;base64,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" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Južni Viking naslovnica"></div>
+      <div class="book-details">
+        <span class="book-genre-tag" data-sl>Zgodovinsko-fantazijski roman</span>
+        <span class="book-genre-tag" data-en>Historical Fantasy Novel</span>
+        <h3 class="book-title">Južni Viking</h3>
+        <div class="book-meta-row">
+          <div class="meta-cell"><span data-sl>Leto</span><span data-en>Year</span>2025</div>
+          <div class="meta-cell"><span data-sl>Strani</span><span data-en>Pages</span>480</div>
+          <div class="meta-cell"><span data-sl>Cena</span><span data-en>Price</span>32,90 €</div>
+          <div class="meta-cell"><span data-sl>Vezava</span><span data-en>Binding</span><span data-sl style="color:var(--ink);font-size:0.75rem;">Trda</span><span data-en style="color:var(--ink);font-size:0.75rem;">Hardcover</span></div>
+        </div>
+        <div data-sl>
+          <p class="book-desc">Vikingi so v 9. stoletju pluli vse do Sredozemlja — to so dejstva. Toda Domen Kodrič se vpraša: kaj pa, če so šli še dlje? Kaj, če jih je poklical severni Jadran in triglava gora?</p>
+          <p class="book-desc">Roman sledi Bjornu Železnobokemu, sinu legendarnega Ragnarja, ki po porazu v Al-Andaluzu išče slavo, odrešitev in izpolnitev božje prerokbe. Nordijska mitologija, prerokbe, bojevanje, ljubezen in izdaja — vse v enem epskem romanu.</p>
+        </div>
+        <div data-en>
+          <p class="book-desc">Vikings sailed to the Mediterranean in the 9th century — that's historical fact. But Domen Kodrič asks: what if they went even further? What if the northern Adriatic and the three-peaked mountain called to them?</p>
+          <p class="book-desc">The novel follows Bjorn Ironside, son of the legendary Ragnar, who seeks glory, redemption, and the fulfillment of divine prophecy. Norse mythology, prophecy, battle, love and betrayal — all in one epic novel.</p>
+        </div>
+        <div class="book-quote" data-sl>"Roman na ne gleda kot na natrpan enodnevni ogled mesta, ampak bolj kot na križarjenje — kjer si vzamemo čas za uživanje in spoznavanje sveta." — Domen Kodrič</div>
+        <div class="book-quote" data-en>"The novel doesn't treat itself like a rushed city tour — more like a cruise, where we take time to enjoy and truly discover the world." — Domen Kodrič</div>
+        <div class="book-actions">
+          <a href="https://zalozba-pivec.com/knjigarna/juzni-viking/" target="_blank" class="btn-ink" data-sl>⚔ Kupi pri Založbi Pivec</a>
+          <a href="https://zalozba-pivec.com/knjigarna/juzni-viking/" target="_blank" class="btn-ink" data-en>⚔ Buy at Založba Pivec</a>
+          <a href="https://emka.si/products/juzni-viking" target="_blank" class="btn-outline-ink">Emka.si</a>
+        </div>
+      </div>
+    </div>
+    <div class="coming-soon-box reveal">
+      <div class="cs-icon">✦ ✦ ✦</div>
+      <p class="cs-title" data-sl>Naslednja knjiga — v nastajanju</p>
+      <p class="cs-title" data-en>Next Book — in the making</p>
+      <p class="cs-sub" data-sl>Domen že piše svojo naslednjo pustolovščino. Sledite za novosti.</p>
+      <p class="cs-sub" data-en>Domen is already writing his next adventure. Stay tuned for updates.</p>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="sec-pad">
+  <div class="inner">
+    <div class="chapter-rule reveal">
+      <div class="line"></div><span class="sword">✦</span><div class="line thin"></div>
+    </div>
+    <p class="sec-label" data-sl>NASTOPI IN DOGODKI</p>
+    <p class="sec-label" data-en>EVENTS &amp; APPEARANCES</p>
+    <h2 class="sec-title" data-sl>Prihajajoči dogodki</h2>
+    <h2 class="sec-title" data-en>Upcoming Events</h2>
+    <div class="events-grid reveal">
+      <div class="event-card">
+        <div class="event-date-badge" data-sl>Kmalu · TBA</div>
+        <div class="event-date-badge" data-en>Coming Soon · TBA</div>
+        <p class="event-name" data-sl>Podpisovanje knjig</p>
+        <p class="event-name" data-en>Book Signing</p>
+        <p class="event-loc" data-sl>Maribor — lokacija bo objavljena</p>
+        <p class="event-loc" data-en>Maribor — venue to be announced</p>
+      </div>
+      <div class="event-card">
+        <div class="event-date-badge" data-sl>Kmalu · TBA</div>
+        <div class="event-date-badge" data-en>Coming Soon · TBA</div>
+        <p class="event-name" data-sl>Literarni večer</p>
+        <p class="event-name" data-en>Literary Evening</p>
+        <p class="event-loc" data-sl>Lokacija bo objavljena</p>
+        <p class="event-loc" data-en>Venue to be announced</p>
+      </div>
+    </div>
+    <div class="events-note reveal" data-sl><strong>Povabilo k nastopom:</strong> Če želite Domna povabiti na predavanje, branje, šolski obisk ali literarni festival — pišite prek kontaktnega obrazca spodaj.</div>
+    <div class="events-note reveal" data-en><strong>Book him for an event:</strong> To invite Domen for a lecture, reading, school visit, or literary festival — reach out via the contact form below.</div>
+  </div>
+</section>
+
+<section id="contact" class="sec-pad">
+  <div class="inner">
+    <div class="chapter-rule reveal">
+      <div class="line"></div><span class="sword">⚔</span><div class="line thin"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-body reveal">
+        <p class="sec-label" data-sl>KONTAKT</p>
+        <p class="sec-label" data-en>CONTACT</p>
+        <h2 class="sec-title" data-sl>Pišite nam</h2>
+        <h2 class="sec-title" data-en>Get in Touch</h2>
+        <p data-sl>Za povpraševanja glede nastopov, intervjujev, šolskih obiskov ali splošnih vprašanj me kontaktirajte prek spodnjega obrazca.</p>
+        <p data-en>For inquiries about appearances, interviews, school visits, or general questions, reach out through the form below.</p>
+        <a href="https://zalozba-pivec.com" target="_blank" class="publisher-card" style="text-decoration:none;display:block;cursor:pointer;">
+          <p class="pub-label" data-sl>ZALOŽNIK</p>
+          <p class="pub-label" data-en>PUBLISHER</p>
+          <p class="pub-name">Založba Pivec</p>
+          <span class="pub-link">zalozba-pivec.com →</span>
+        </a>
+      </div>
+      <form class="form-box reveal" id="contactForm">
+        <div class="field">
+          <label class="field-label" data-sl>Vaše ime</label>
+          <label class="field-label" data-en>Your Name</label>
+          <input type="text" placeholder="Ime in priimek" required>
+        </div>
+        <div class="field">
+          <label class="field-label" data-sl>E-pošta</label>
+          <label class="field-label" data-en>Email</label>
+          <input type="email" placeholder="email@primer.si" required>
+        </div>
+        <div class="field">
+          <label class="field-label" data-sl>Namen</label>
+          <label class="field-label" data-en>Subject</label>
+          <input type="text" placeholder="Nastop / Intervju / Splošno…">
+        </div>
+        <div class="field">
+          <label class="field-label" data-sl>Sporočilo</label>
+          <label class="field-label" data-en>Message</label>
+          <textarea placeholder="Vaše sporočilo..." required></textarea>
+        </div>
+        <button type="submit" class="btn-rust" style="align-self:flex-start;" data-sl>✉ Pošlji sporočilo</button>
+        <button type="submit" class="btn-rust" style="align-self:flex-start;" data-en>✉ Send Message</button>
+        <div class="form-sent" id="formOk">
+          <span data-sl>✓ Hvala! Vaše sporočilo je bilo poslano.</span>
+          <span data-en>✓ Thank you! Your message has been sent.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DK</div>
+  <div style="display:flex;justify-content:center;gap:1.2rem;margin-bottom:1rem;">
+    <a href="https://www.instagram.com/domen.kodric" target="_blank" style="color:var(--gold);display:flex;align-items:center;gap:0.4rem;text-decoration:none;font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.15em;" title="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      @domen.kodric
+    </a>
+    <a href="https://www.facebook.com/search/top?q=Domen%20Kodrič" target="_blank" style="color:var(--gold);display:flex;align-items:center;gap:0.4rem;text-decoration:none;font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.15em;" title="Facebook">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Domen Kodrič
+    </a>
+  </div>
+  <p>© 2025 Domen Kodrič &nbsp;·&nbsp; <a href="https://zalozba-pivec.com" target="_blank">Založba Pivec</a> &nbsp;·&nbsp; Maribor, Slovenija</p>
+</footer>
+
+<script>
+function setLang(l){
+  document.body.classList.remove('lang-sl','lang-en');
+  document.body.classList.add('lang-'+l);
+  document.querySelectorAll('.lang-toggle button').forEach((b,i)=>{
+    b.classList.toggle('active',(i===0&&l==='sl')||(i===1&&l==='en'));
+  });
+  document.documentElement.lang=l;
+}
+function sendMsg(e){
+  // email is stored encoded so it's not directly visible in plain source
+}
+function initForm(){
+  var parts=['xavi','.','grozdek6','@','gmail','.','com'];
+  var addr=parts.join('');
+  var form=document.getElementById('contactForm');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var inputs=form.querySelectorAll('input,textarea');
+    var name=inputs[0].value;
+    var subject=inputs[2].value||'Sporocilo z spletne strani';
+    var body=inputs[3].value;
+    var mailto='mailto:'+addr+'?subject='+encodeURIComponent(subject+' — '+name)+'&body='+encodeURIComponent('Ime: '+name+'\nE-pošta: '+inputs[1].value+'\n\n'+body);
+    window.location.href=mailto;
+    setTimeout(function(){
+      document.getElementById('formOk').style.display='block';
+      form.querySelectorAll('button[type="submit"]').forEach(function(b){b.style.display='none';});
+    },500);
+  });
+}
+document.addEventListener('DOMContentLoaded',initForm);
+function openBio(){
+  var m=document.getElementById('bioModal');
+  m.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeBio(){
+  document.getElementById('bioModal').style.display='none';
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeBio();});
+document.getElementById('bioModal').addEventListener('click',function(e){if(e.target===this)closeBio();});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible');});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
